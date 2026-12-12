@@ -50,5 +50,5 @@ Terminal 4 (see the boxes):
     ros2 topic echo /raw_detection
 
 ## Screenshots
-
-Screenshots are in the screenshots folder.
+![Detection result](screenshots/rqt_detection.png)
+![Boxes topic](screenshots/raw_detection.png)
