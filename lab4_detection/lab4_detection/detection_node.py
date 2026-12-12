@@ -21,7 +21,9 @@ class DetectionNode(Node):
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         faces = self.face_cascade.detectMultiScale(gray, 1.1, 5)
-
+        img_h, img_w = frame.shape[:2]
+        focal = 0.87 * img_w
+        face_width_m = 0.15
         bbox_array = BBoxArray()
         for (x, y, w, h) in faces:
             cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
@@ -30,6 +32,13 @@ class DetectionNode(Node):
             box.y = float(y)
             box.w = float(w)
             box.h = float(h)
+            z = face_width_m * focal / w
+            cx = x + w / 2.0
+            cy = y + h / 2.0
+            box.pose.position.x = (cx - img_w / 2.0) * z / focal
+            box.pose.position.y = (cy - img_h / 2.0) * z / focal
+            box.pose.position.z = z
+            box.pose.orientation.w = 1.0
             bbox_array.boxes.append(box)
 
         out_msg = self.bridge.cv2_to_imgmsg(frame, encoding='bgr8')

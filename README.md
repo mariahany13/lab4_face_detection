@@ -52,3 +52,12 @@ Terminal 4 (see the boxes):
 ## Screenshots
 ![Detection result](screenshots/rqt_detection.png)
 ![Boxes topic](screenshots/raw_detection.png)
+
+## Bonus: Estimated Pose
+
+Each BBox has a geometry_msgs/Pose estimate. Depth is computed from
+the box width assuming a real face width of 15 cm and an estimated
+focal length (no camera calibration), so values are approximate.
+Orientation is identity (no rotation estimate).
+
+![Pose output](screenshots/pose_detection.png)
